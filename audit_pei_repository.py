@@ -159,6 +159,8 @@ def audit_versions(repo: Path) -> dict:
                 obj = json.loads(validation_path.read_text(encoding="utf-8"))
                 validation_version = obj.get("version")
                 validation_matches = validation_version == expected
+                if expected == "18.0":
+                    validation_matches = validation_matches and obj.get("model_role") == "research_scenario_model_not_price_forecast"
             except Exception:
                 validation_version = None
                 validation_matches = False
@@ -179,6 +181,7 @@ def audit_versions(repo: Path) -> dict:
         )
 
     checked = [row for row in rows if row.version_check_applicable]
+    missing_current_validation = sum(1 for row in rows if row.expected_version == "18.0" and row.validation_json is None)
     code_matches = sum(1 for row in checked if row.matches is True)
     code_mismatches = sum(1 for row in checked if row.matches is False)
     code_not_applicable = sum(1 for row in rows if row.file in LEGACY_VERSIONS)
@@ -199,6 +202,7 @@ def audit_versions(repo: Path) -> dict:
             "code_version_mismatches": code_mismatches,
             "legacy_version_checks_not_applicable": code_not_applicable,
             "missing_numbered_version_metadata": missing_version_metadata,
+            "missing_current_validation": missing_current_validation,
             "validation_json_files_checked": len(json_checks),
             "validation_json_matches": json_matches,
             "validation_json_mismatches": json_mismatches,
@@ -224,6 +228,7 @@ def build_summary_text(report: dict) -> str:
         f"Validation JSON matches: {summary['validation_json_matches']} | mismatches: {summary['validation_json_mismatches']}",
         f"Substantive duplicate implementations: {summary['substantive_duplicates']}",
         f"Missing numbered version metadata: {summary['missing_numbered_version_metadata']}",
+        f"Missing V18 simulator validation artifact: {summary['missing_current_validation']}",
         "Mismatch details:",
     ]
 
@@ -283,7 +288,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.validate:
         print(json.dumps(result, indent=2))
     summary = result["summary"]
-    return int(any(summary[key] for key in ("code_version_mismatches", "validation_json_mismatches", "missing_numbered_version_metadata", "substantive_duplicates")))
+    return int(any(summary[key] for key in ("code_version_mismatches", "validation_json_mismatches", "missing_numbered_version_metadata", "missing_current_validation", "substantive_duplicates")))
 
 
 if __name__ == "__main__":
