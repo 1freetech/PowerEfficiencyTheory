@@ -852,7 +852,7 @@ if GUI_AVAILABLE:
             self.matches = []
             self.query = tk.StringVar()
             tk.Label(self, text="LEXICON", bg=bg, fg=fg, font=("Segoe UI", 10, "bold")).pack(anchor="w", pady=(12, 4))
-            tk.Label(self, text="Search technical terms or read the short definitions below.", bg=bg, fg=muted, wraplength=width, justify="left").pack(anchor="w")
+            tk.Label(self, text="Search technical terms.", bg=bg, fg=muted, wraplength=width, justify="left").pack(anchor="w")
             entry = tk.Entry(self, textvariable=self.query, bg="#111111", fg=fg, insertbackground=fg, relief="flat")
             entry.pack(fill="x", pady=6, ipady=4)
             self.results = tk.Listbox(self, height=4, bg="#111111", fg=fg, selectbackground="#303030", selectforeground=fg, exportselection=False, relief="flat")
@@ -863,20 +863,7 @@ if GUI_AVAILABLE:
             self.query.trace_add("write", self._search)
             self.results.bind("<<ListboxSelect>>", self._select)
             entry.bind("<Return>", self._first)
-            self.show_all = tk.BooleanVar(value=True)
-            tk.Checkbutton(self, text="Show all short PEI definitions", variable=self.show_all, command=self._toggle, bg=bg, fg=fg, selectcolor="#111111", activebackground=bg, activeforeground=fg).pack(anchor="w")
-            self.glossary = tk.Frame(self, bg=bg)
-            for term, definition in PEI_DEFINITIONS.items():
-                tk.Label(self.glossary, text=term, bg=bg, fg=fg, font=("Segoe UI", 9, "bold"), wraplength=width, justify="left").pack(anchor="w", pady=(6, 0))
-                tk.Label(self.glossary, text=definition, bg=bg, fg=muted, wraplength=width, justify="left").pack(anchor="w")
-            self.glossary.pack(fill="x")
             self._search()
-
-        def _toggle(self):
-            if self.show_all.get():
-                self.glossary.pack(fill="x")
-            else:
-                self.glossary.pack_forget()
 
         def _display(self, value):
             self.definition.configure(state="normal")
@@ -1435,7 +1422,6 @@ if GUI_AVAILABLE:
             self.inputs: dict[str, tk.StringVar] = {}
             self.monte_enabled = tk.BooleanVar(value=True)
             self.monte_iterations = tk.StringVar(value="250")
-            self.quick_noise = tk.BooleanVar(value=False)
             self.last_result = None
             self.results_text = tk.StringVar(value="Run a simulation to generate a chart explanation here.")
             self._build_layout()
@@ -1469,8 +1455,6 @@ if GUI_AVAILABLE:
             monte_row.pack(fill="x", pady=8, padx=14)
             tk.Checkbutton(monte_row, text="Enable Monte Carlo", variable=self.monte_enabled, bg=self.bg, fg=self.neon, selectcolor=self.panel_2).pack(side="left")
             tk.Entry(monte_row, textvariable=self.monte_iterations, bg=self.panel_2, fg=self.neon, insertbackground=self.neon, width=10).pack(side="left", padx=(8, 0))
-            tk.Checkbutton(self.control_frame, text="V7 noise sensitivity (optional)", variable=self.quick_noise, bg=self.bg, fg=self.neon, selectcolor=self.panel_2).pack(anchor="w", padx=14)
-            tk.Label(self.control_frame, text="Advanced mode: launch with --advanced. Model scenarios, not observed prices or forecasts.", bg=self.bg, fg=self.muted, wraplength=360, justify="left").pack(anchor="w", padx=14, pady=6)
             button_row = tk.Frame(self.control_frame, bg=self.bg)
             button_row.pack(fill="x", pady=10, padx=14)
             tk.Button(button_row, text="Calculate", command=self.calculate, bg=self.neon, fg="#000000").pack(side="left")
@@ -1507,7 +1491,7 @@ if GUI_AVAILABLE:
                 overlay = None
                 if self.monte_enabled.get():
                     iterations = int(self.monte_iterations.get())
-                    overlay = (build_quick_noise_overlay(series, iterations) if self.quick_noise.get() else build_monte_carlo_overlay(inputs, iterations))
+                    overlay = build_monte_carlo_overlay(inputs, iterations)
                 self.last_result = {"version": "20.0", "inputs": asdict(inputs), "series": series, "monte_carlo": overlay, "model_role": "research_scenario_not_price_forecast"}
             except Exception as exc:
                 messagebox.showerror("Invalid Input", str(exc))
