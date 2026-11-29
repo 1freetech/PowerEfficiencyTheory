@@ -851,7 +851,7 @@ if GUI_AVAILABLE:
             super().__init__(parent, bg=bg)
             self.matches = []
             self.query = tk.StringVar()
-            tk.Label(self, text="PEI / BITCOIN MINING LEXICON", bg=bg, fg=fg, font=("Segoe UI", 10, "bold")).pack(anchor="w", pady=(12, 4))
+            tk.Label(self, text="LEXICON", bg=bg, fg=fg, font=("Segoe UI", 10, "bold")).pack(anchor="w", pady=(12, 4))
             tk.Label(self, text="Search technical terms or read the short definitions below.", bg=bg, fg=muted, wraplength=width, justify="left").pack(anchor="w")
             entry = tk.Entry(self, textvariable=self.query, bg="#111111", fg=fg, insertbackground=fg, relief="flat")
             entry.pack(fill="x", pady=6, ipady=4)
@@ -870,13 +870,11 @@ if GUI_AVAILABLE:
                 tk.Label(self.glossary, text=term, bg=bg, fg=fg, font=("Segoe UI", 9, "bold"), wraplength=width, justify="left").pack(anchor="w", pady=(6, 0))
                 tk.Label(self.glossary, text=definition, bg=bg, fg=muted, wraplength=width, justify="left").pack(anchor="w")
             self.glossary.pack(fill="x")
-            self.source = tk.Label(self, text="Full mining entries from 1freetech/Lexicon (lexicon19.py). Source definitions may require review.", bg=bg, fg=muted, wraplength=width, justify="left")
-            self.source.pack(anchor="w", pady=(8, 12))
             self._search()
 
         def _toggle(self):
             if self.show_all.get():
-                self.glossary.pack(fill="x", before=self.source)
+                self.glossary.pack(fill="x")
             else:
                 self.glossary.pack_forget()
 
