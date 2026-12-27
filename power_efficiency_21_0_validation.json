@@ -1,0 +1,209 @@
+{
+  "version": "21.0",
+  "model_role": "research_scenario_model_not_price_forecast",
+  "inputs": {
+    "start_value": 75000.0,
+    "power_growth": 0.15,
+    "efficiency_improvement": 0.07,
+    "lag_start": 0.5,
+    "lag_decay": 0.1,
+    "start_year": 2025,
+    "end_year": 2040,
+    "projection_start_year": 2027,
+    "contraction_interval": 7,
+    "contraction_severity": 0.0,
+    "contraction_decay": 0.15
+  },
+  "deterministic": {
+    "growth_ratio": 1.2365591397849462,
+    "final_pei_multiplier": 24.167035330948984,
+    "final_lag_factor": 0.87290670858355,
+    "unlagged_final_value": 1812527.6498211739,
+    "lag_adjusted_final_value": 1582167.5450220783
+  },
+  "monte_carlo": {
+    "iterations": 1000,
+    "method": "pathwise_compounded_parameter_uncertainty",
+    "p10_final": 1348196.6404045436,
+    "p50_final": 1578705.515206285,
+    "p90_final": 1838935.3871906842
+  },
+  "scenario_matrix": {
+    "scenarios": [
+      {
+        "name": "base_case",
+        "inputs": {
+          "start_value": 75000.0,
+          "power_growth": 0.15,
+          "efficiency_improvement": 0.07,
+          "lag_start": 0.5,
+          "lag_decay": 0.1,
+          "start_year": 2025,
+          "end_year": 2040,
+          "projection_start_year": 2027,
+          "contraction_interval": 7,
+          "contraction_severity": 0.0,
+          "contraction_decay": 0.15
+        },
+        "growth_ratio": 1.2365591397849462,
+        "final_pei_multiplier": 24.167035330948984,
+        "final_lag_factor": 0.87290670858355,
+        "final_value": 1582167.5450220783,
+        "unlagged_final_value": 1812527.6498211739,
+        "p10_final": 1348196.6404045436,
+        "p50_final": 1578705.515206285,
+        "p90_final": 1838935.3871906842,
+        "network_regime": {
+          "inputs": {
+            "start_value": 75000.0,
+            "power_growth_mean": 0.15,
+            "power_growth_std": 0.0375,
+            "efficiency_improvement_mean": 0.07,
+            "efficiency_improvement_std": 0.0175,
+            "difficulty_growth_mean": 0.1095,
+            "difficulty_growth_std": 0.03,
+            "fee_pressure_mean": 0.03,
+            "fee_pressure_std": 0.02,
+            "energy_price_mean": 0.05,
+            "energy_price_std": 0.015,
+            "lag_start": 0.5,
+            "lag_decay": 0.1,
+            "years": 15,
+            "iterations": 2000,
+            "random_seed": 84,
+            "start_year": 2025,
+            "projection_start_year": 2027,
+            "contraction_interval": 7,
+            "contraction_severity": 0.0,
+            "contraction_decay": 0.15
+          },
+          "method": "directional_network_regime_proxy",
+          "summary": {
+            "p10_final_value": 23041.068104537222,
+            "p50_final_value": 33416.601376102015,
+            "p90_final_value": 47688.490710638514,
+            "mean_final_value": 34639.24847411818,
+            "mean_resilience_score": 1.0926718361891636
+          }
+        }
+      },
+      {
+        "name": "conservative",
+        "inputs": {
+          "start_value": 75000.0,
+          "power_growth": 0.10999999999999999,
+          "efficiency_improvement": 0.05,
+          "lag_start": 0.58,
+          "lag_decay": 0.07,
+          "start_year": 2025,
+          "end_year": 2040,
+          "projection_start_year": 2027,
+          "contraction_interval": 7,
+          "contraction_severity": 0.0,
+          "contraction_decay": 0.15
+        },
+        "growth_ratio": 1.1684210526315788,
+        "final_pei_multiplier": 10.327390584725359,
+        "final_lag_factor": 0.7742091571396277,
+        "final_value": 599667.027003896,
+        "unlagged_final_value": 774554.2938544019,
+        "p10_final": 527661.4458994188,
+        "p50_final": 596205.4466024715,
+        "p90_final": 672673.8578340138,
+        "network_regime": {
+          "inputs": {
+            "start_value": 75000.0,
+            "power_growth_mean": 0.10999999999999999,
+            "power_growth_std": 0.027499999999999997,
+            "efficiency_improvement_mean": 0.05,
+            "efficiency_improvement_std": 0.0125,
+            "difficulty_growth_mean": 0.08029999999999998,
+            "difficulty_growth_std": 0.03,
+            "fee_pressure_mean": 0.03,
+            "fee_pressure_std": 0.02,
+            "energy_price_mean": 0.05,
+            "energy_price_std": 0.015,
+            "lag_start": 0.58,
+            "lag_decay": 0.07,
+            "years": 15,
+            "iterations": 2000,
+            "random_seed": 85,
+            "start_year": 2025,
+            "projection_start_year": 2027,
+            "contraction_interval": 7,
+            "contraction_severity": 0.0,
+            "contraction_decay": 0.15
+          },
+          "method": "directional_network_regime_proxy",
+          "summary": {
+            "p10_final_value": 13679.762142705426,
+            "p50_final_value": 19172.53912258854,
+            "p90_final_value": 26810.571761661624,
+            "mean_final_value": 19879.32678358369,
+            "mean_resilience_score": 1.062178230500439
+          }
+        }
+      },
+      {
+        "name": "accelerated",
+        "inputs": {
+          "start_value": 75000.0,
+          "power_growth": 0.2,
+          "efficiency_improvement": 0.09000000000000001,
+          "lag_start": 0.42,
+          "lag_decay": 0.13,
+          "start_year": 2025,
+          "end_year": 2040,
+          "projection_start_year": 2027,
+          "contraction_interval": 7,
+          "contraction_severity": 0.0,
+          "contraction_decay": 0.15
+        },
+        "growth_ratio": 1.3186813186813187,
+        "final_pei_multiplier": 63.401247884984315,
+        "final_lag_factor": 0.9312932233235728,
+        "final_value": 4428386.437915792,
+        "unlagged_final_value": 4755093.591373824,
+        "p10_final": 3604528.0127959317,
+        "p50_final": 4366918.52823142,
+        "p90_final": 5366211.73453162,
+        "network_regime": {
+          "inputs": {
+            "start_value": 75000.0,
+            "power_growth_mean": 0.2,
+            "power_growth_std": 0.05,
+            "efficiency_improvement_mean": 0.09000000000000001,
+            "efficiency_improvement_std": 0.022500000000000003,
+            "difficulty_growth_mean": 0.146,
+            "difficulty_growth_std": 0.03,
+            "fee_pressure_mean": 0.03,
+            "fee_pressure_std": 0.02,
+            "energy_price_mean": 0.05,
+            "energy_price_std": 0.015,
+            "lag_start": 0.42,
+            "lag_decay": 0.13,
+            "years": 15,
+            "iterations": 2000,
+            "random_seed": 86,
+            "start_year": 2025,
+            "projection_start_year": 2027,
+            "contraction_interval": 7,
+            "contraction_severity": 0.0,
+            "contraction_decay": 0.15
+          },
+          "method": "directional_network_regime_proxy",
+          "summary": {
+            "p10_final_value": 40194.30501029083,
+            "p50_final_value": 58827.3116371217,
+            "p90_final_value": 86068.05005582835,
+            "mean_final_value": 61406.7666048522,
+            "mean_resilience_score": 1.1289557657008709
+          }
+        }
+      }
+    ]
+  },
+  "summary_text": "Power Efficiency Theory 21.0 analytical summary\nTop lag-adjusted case: accelerated -> $4,428,386 | PEI 63.40x | Monte Carlo P50 $4,366,919 | network proxy P50 $58,827\nLowest lag-adjusted case: conservative -> $599,667 | PEI 10.33x | Monte Carlo P50 $596,205 | network proxy P50 $19,173\nScenario table:\n- accelerated: PEI=63.40x, lag=0.931, unlagged=$4,755,094, lag_adjusted=$4,428,386, MC P10/P50/P90=$3,604,528/$4,366,919/$5,366,212, network P50=$58,827, resilience_proxy=1.1290\n- base_case: PEI=24.17x, lag=0.873, unlagged=$1,812,528, lag_adjusted=$1,582,168, MC P10/P50/P90=$1,348,197/$1,578,706/$1,838,935, network P50=$33,417, resilience_proxy=1.0927\n- conservative: PEI=10.33x, lag=0.774, unlagged=$774,554, lag_adjusted=$599,667, MC P10/P50/P90=$527,661/$596,205/$672,674, network P50=$19,173, resilience_proxy=1.0622",
+  "gui_available": false,
+  "gui_import_error": "ModuleNotFoundError: No module named 'tkinter'"
+}

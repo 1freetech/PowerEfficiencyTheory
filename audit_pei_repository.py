@@ -39,6 +39,13 @@ LEGACY_VERSIONS = {
     "PowerVTheory.py": "1.0",
     "PowerETheory2.0": "2.0",
 }
+# Releases written before simulators embedded a version. Listed in the report, not failed.
+UNVERSIONED_RELEASES = {"3.0", "4.0", "5.0", "6.0", "7.0"}
+CURRENT_VERSION = "21.0"
+MODEL_ROLES = {
+    "18.0": "research_scenario_model_not_price_forecast",
+    "21.0": "research_scenario_model_not_price_forecast",
+}
 
 
 def normalized_implementation(text: str) -> str:
@@ -158,9 +165,12 @@ def audit_versions(repo: Path) -> dict:
             try:
                 obj = json.loads(validation_path.read_text(encoding="utf-8"))
                 validation_version = obj.get("version")
-                validation_matches = validation_version == expected
-                if expected == "18.0":
-                    validation_matches = validation_matches and obj.get("model_role") == "research_scenario_model_not_price_forecast"
+                if validation_version is None and expected in UNVERSIONED_RELEASES:
+                    validation_matches = None
+                else:
+                    validation_matches = validation_version == expected
+                if expected in MODEL_ROLES:
+                    validation_matches = validation_matches and obj.get("model_role") == MODEL_ROLES[expected]
             except Exception:
                 validation_version = None
                 validation_matches = False
@@ -181,11 +191,11 @@ def audit_versions(repo: Path) -> dict:
         )
 
     checked = [row for row in rows if row.version_check_applicable]
-    missing_current_validation = sum(1 for row in rows if row.expected_version == "18.0" and row.validation_json is None)
+    missing_current_validation = sum(1 for row in rows if row.expected_version == CURRENT_VERSION and row.validation_json is None)
     code_matches = sum(1 for row in checked if row.matches is True)
     code_mismatches = sum(1 for row in checked if row.matches is False)
     code_not_applicable = sum(1 for row in rows if row.file in LEGACY_VERSIONS)
-    missing_version_metadata = sum(1 for row in rows if row.file not in LEGACY_VERSIONS and row.embedded_version is None)
+    missing_version_metadata = sum(1 for row in rows if row.file not in LEGACY_VERSIONS and row.expected_version not in UNVERSIONED_RELEASES and row.embedded_version is None)
 
     json_checks = [row for row in rows if row.validation_json is not None]
     json_matches = sum(1 for row in json_checks if row.validation_json_matches is True)
@@ -228,7 +238,7 @@ def build_summary_text(report: dict) -> str:
         f"Validation JSON matches: {summary['validation_json_matches']} | mismatches: {summary['validation_json_mismatches']}",
         f"Substantive duplicate implementations: {summary['substantive_duplicates']}",
         f"Missing numbered version metadata: {summary['missing_numbered_version_metadata']}",
-        f"Missing V18 simulator validation artifact: {summary['missing_current_validation']}",
+        f"Missing V{CURRENT_VERSION} simulator validation artifact: {summary['missing_current_validation']}",
         "Mismatch details:",
     ]
 
@@ -242,7 +252,7 @@ def build_summary_text(report: dict) -> str:
         lines.append("- No mismatches detected among checks performed.")
     for row in report["rows"]:
         if row["file"] not in LEGACY_VERSIONS and row["embedded_version"] is None:
-            lines.append(f"- {row['file']}: embedded version missing; not verified.")
+            lines.append(f"- {row['file']}: no embedded version; not verified.")
 
     if duplicates:
         lines.append("Substantive duplicate details:")
