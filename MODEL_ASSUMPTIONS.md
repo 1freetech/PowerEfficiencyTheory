@@ -1,7 +1,11 @@
 # Model Assumptions
 
 ## Purpose
-Power Efficiency Theory (PEI) is a research/scenario framework for studying how growth in productive computational power and improvements in energy efficiency can compound over time. It is not a Bitcoin price forecast, miner profit-and-loss model, or investment recommendation.
+Power Efficiency Theory (PEI) is a research/scenario framework for studying how growth in productive computational power and improvements in energy efficiency can compound over time. The simulators do not produce a Bitcoin price forecast, miner profit-and-loss model, or investment recommendation.
+
+BitcoinVersus.tech has separately published a $70,000 year-end 2027 projection that uses PEI as a benchmark. Its target depends on a judgment about how much of the gap buyers will close, which the equations do not supply. See [open questions](docs/OPEN_QUESTIONS.md).
+
+This file covers the simulators. The published measurement standard, which `pei_core.py` implements, is in [docs/EQUATIONS.md](docs/EQUATIONS.md).
 
 ## Core deterministic model
 For year index `x`:
@@ -66,6 +70,19 @@ The driver panel separately shows power, efficiency, and combined PEI multiplier
 - covariance/correlation assumptions for stochastic drivers
 - backtesting and out-of-sample error reporting
 
+
+## Measured and simulated PEI are different things
+
+| | Measured (retrospective) | Simulated (V17, V18, V21) |
+|---|---|---|
+| Starting price | Lowest market price in the 48 months before the valuation date | User input `V0` |
+| Growth rates | Derived from hashrate and J/TH at the two window boundaries | User inputs `p` and `e` |
+| Lag | None | `1 - L * (1 - d)^a` from the first projection year |
+| Horizon | Exactly four calendar years | Any |
+
+The 50% initial lag and 10% annual decay are reference assumptions. They have not been fitted to market data.
+
+V21 keeps the V18 timing rules below and adds an embedded definitions table and `valuation_divergence`. Run it with `python PowerVTheory21.0.py --validate`.
 
 ## V18 projection-only convergence and optional contractions
 

@@ -4,12 +4,18 @@ on:
   push:
     paths:
       - "PowerVTheory*.py"
+      - "pei_core.py"
+      - "data/**"
+      - "tests/**"
       - "PowerETheory2.0"
       - "MODEL_ASSUMPTIONS.md"
       - ".github/workflows/pei-validation.yml"
   pull_request:
     paths:
       - "PowerVTheory*.py"
+      - "pei_core.py"
+      - "data/**"
+      - "tests/**"
       - "PowerETheory2.0"
       - "MODEL_ASSUMPTIONS.md"
       - ".github/workflows/pei-validation.yml"
@@ -23,11 +29,17 @@ jobs:
         with:
           python-version: "3.12"
       - name: Syntax check current simulator and audit
-        run: python -m py_compile PowerVTheory17.0.py PowerVTheory18.0.py
+        run: python -m py_compile PowerVTheory17.0.py PowerVTheory18.0.py PowerVTheory21.0.py pei_core.py
+      - name: Run core equation tests
+        run: python -m unittest discover -s tests -p "test_pei_core.py"
+      - name: Reproduce published figures
+        run: python pei_core.py
       - name: Run PEI headless validation
         run: python PowerVTheory17.0.py --validate --iterations 250
-      - name: Run repository lineage audit
-        run: python PowerVTheory18.0.py --validate --repo .
+      - name: Run V18 headless validation
+        run: python PowerVTheory18.0.py --validate --iterations 250
+      - name: Run V21 headless validation
+        run: python PowerVTheory21.0.py --validate --iterations 250
       - name: Verify generated JSON parses
         run: |
           python - <<'PY'
@@ -36,6 +48,7 @@ jobs:
           for name in (
               "power_efficiency_17_0_validation.json",
               "power_efficiency_18_0_validation.json",
+              "power_efficiency_21_0_validation.json",
           ):
               json.loads(Path(name).read_text(encoding="utf-8"))
               print(f"validated {name}")

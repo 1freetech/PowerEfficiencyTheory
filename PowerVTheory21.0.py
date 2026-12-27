@@ -41,6 +41,10 @@ except Exception as exc:  # pragma: no cover - environment dependent
 
 
 # Local data snapshot; no external execution or network dependency.
+# The endpoint definitions (t₀, t₁, H, J, W, PEI-4 and elapsed time) were revised on
+# 2026-12-27 and differ from the pinned Lexicon commit: progression is measured between
+# the window boundaries t − 4 years and t, not from the date of the price minimum.
+# See docs/EQUATIONS.md.
 LEXICON_SOURCE = "https://github.com/1freetech/Lexicon/blob/a5625040ceb13ed5ca7b9c5f25c00c6f41d708a7/lexicon19.py"
 PEI_LEXICON_SOURCE = "https://github.com/1freetech/Lexicon/blob/28ddaa2f540bc0148be141f8dcd53ddac793b3f1/pei_definitions.json"
 PEI_DEFINITIONS = {
@@ -81,7 +85,7 @@ PEI_DEFINITIONS = {
     "Actual price (A(t))": "Observed market price at the specified observation date.",
     "Valuation divergence (D₄)": "100 × [A(t₁) − R₄]/R₄; positive above modeled relative price, negative below, zero at parity. Requires positive R₄.",
     "Four-year relative price (R₄)": "Physical price × C₄ × E₄; model-implied currency per coin after 48 calendar months.",
-    "Observation window (W)": "Declared complete 48-month market-price selection interval [a, a + 48 months); independent of the progression interval.",
+    "Observation window (W)": "Complete 48-month market-price interval ending at the valuation date, [t − 4 years, t); its boundaries are also the progression endpoints t₀ and t₁.",
     "Window start (a)": "Inclusive first boundary of the price-selection window; the ending boundary is exclusive.",
     "Market price function (P(t))": "Observed market price at time t, using a consistent currency, venue and observation convention.",
     "Minimum (min)": "Operation selecting the lowest observed value in the declared window.",
@@ -89,17 +93,17 @@ PEI_DEFINITIONS = {
     "Four-year designation (4)": "Subscript indicating the standardized 48-calendar-month measurement.",
     "Computational throughput function (H)": "Computational output per second at a specified date; Bitcoin network hashrate in consistent units such as EH/s.",
     "Energy cost function (J)": "Energy required per unit of computation at a specified date; Bitcoin J/TH, not a monetary energy price.",
-    "Initial observation date (t₀)": "Date of the selected minimum market-price observation.",
-    "Final observation date (t₁)": "Date exactly 48 calendar months after t₀, using the published leap-day convention.",
-    "Initial hashrate H(t₀)": "Network hashrate measured at the physical-price date.",
-    "Final hashrate H(t₁)": "Network hashrate measured at the final observation date.",
-    "Initial energy cost J(t₀)": "Energy per terahash measured at the physical-price date.",
+    "Initial observation date (t₀)": "Start boundary of the rolling 48-month window, t − 4 years. The date of the price minimum does not reset it.",
+    "Final observation date (t₁)": "Valuation date t, exactly 48 calendar months after t₀, using the published leap-day convention.",
+    "Initial hashrate H(t₀)": "Network hashrate measured at the window start t₀, not at the physical-price date.",
+    "Final hashrate H(t₁)": "Network hashrate measured at the valuation date t₁, using the same estimator and averaging interval as H(t₀).",
+    "Initial energy cost J(t₀)": "Energy per terahash measured at the window start t₀, not at the physical-price date.",
     "Final energy cost J(t₁)": "Energy per terahash measured at the final observation date.",
     "Computational power progression (C₄)": "H(t₁)/H(t₀); dimensionless four-year throughput multiplier.",
     "Energy-efficiency progression (E₄)": "J(t₀)/J(t₁); dimensionless four-year efficiency multiplier.",
     "Compounded Power Efficiency Index (PEI₄)": "C₄ × E₄; dimensionless combined progression, multiplied by physical price to derive R₄.",
     "Four-year interval standard (PEI-4)": "Exactly 48 calendar months from t₀ to t₁; not necessarily aligned with a Bitcoin halving.",
-    "Elapsed time (t)": "Years elapsed from the physical-price date; t = 4 for PEI-4.",
+    "Elapsed time (t)": "Years elapsed from the window start t₀; t = 4 for PEI-4.",
     "Annual throughput growth (rₚ)": "Annual proportional computational throughput growth, expressed as a decimal.",
     "Annual energy-intensity reduction (rⱼ)": "Annual proportional decline in energy per unit computation, expressed as a decimal.",
     "Foundational PEI equation": "V(t) = V₀ × (1 + rₚ)^t / (1 − rⱼ)^t; constant rates or equivalent endpoint compound rates.",
