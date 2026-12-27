@@ -1,0 +1,336 @@
+{
+  "as_of": "2026-12-27",
+  "statuses": {
+    "published": "Live on the site; read the note for its hashrate basis.",
+    "illustrative": "Published as an illustration, not a standardized reading."
+  },
+  "omitted": "The daily values for December 24 to 26, 2026 are left out: the first two mixed hashrate bases and BitcoinVersus.tech withdrew the third. See docs/R_PEI_STANDARD.md.",
+  "readings": [
+    {
+      "date": "2026-11-25",
+      "physical_price": 15766,
+      "start": {
+        "ehs": 264.5,
+        "jth": 21.5,
+        "basis": "difficulty_implied"
+      },
+      "end": {
+        "ehs": 965.1,
+        "jth": 8.9,
+        "basis": "difficulty_implied"
+      },
+      "relative_price": 138966,
+      "actual_price": 60382.11,
+      "divergence_pct": -56.55,
+      "tolerance": 15,
+      "status": "illustrative",
+      "source": "https://bitcoinversus.tech/2026/11/26/power-efficiency-theory-pei-four-year-interval-standard/",
+      "note": "Four years and four days; not an exact anniversary."
+    },
+    {
+      "date": "2026-12-03",
+      "physical_price": 15800,
+      "start": {
+        "ehs": 264.5,
+        "jth": 21.5,
+        "basis": "difficulty_implied"
+      },
+      "end": {
+        "ehs": 1038.6,
+        "jth": 8.9,
+        "basis": "difficulty_implied"
+      },
+      "relative_price": 149900,
+      "actual_price": 51700,
+      "divergence_pct": -65.5,
+      "tolerance": 50,
+      "status": "illustrative",
+      "source": "https://bitcoinversus.tech/2026/12/03/bitcoin-power-projection-new-form-of-measurement/",
+      "note": "Carried-forward November 2022 baseline, not a newly computed rolling 48-month window."
+    },
+    {
+      "date": "2026-12-04",
+      "physical_price": 15800,
+      "start": {
+        "ehs": 264.5,
+        "jth": 21.5,
+        "basis": "difficulty_implied"
+      },
+      "end": {
+        "ehs": 1038.6,
+        "jth": 8.9,
+        "basis": "difficulty_implied"
+      },
+      "relative_price": 149900,
+      "actual_price": 51100,
+      "divergence_pct": -65.9,
+      "tolerance": 50,
+      "status": "illustrative",
+      "source": "https://bitcoinversus.tech/2026/12/04/power-efficiency-theory-bitcoin-should-be-valued-differently/",
+      "note": "Carried-forward November 2022 baseline, not a newly computed rolling 48-month window."
+    },
+    {
+      "date": "2026-12-05",
+      "physical_price": 15800,
+      "start": {
+        "ehs": 264.5,
+        "jth": 21.5,
+        "basis": "difficulty_implied"
+      },
+      "end": {
+        "ehs": 1038.6,
+        "jth": 8.9,
+        "basis": "difficulty_implied"
+      },
+      "relative_price": 149900,
+      "actual_price": 42000,
+      "divergence_pct": -72.0,
+      "tolerance": 50,
+      "status": "illustrative",
+      "source": "https://bitcoinversus.tech/2026/12/05/power-efficiency-theory-bitcoin-42000-pei-december-5-2026/",
+      "note": "Carried-forward November 2022 baseline, not a newly computed rolling 48-month window. Actual price is a rounded December 4 intraday value."
+    },
+    {
+      "date": "2026-12-06",
+      "physical_price": 15800,
+      "start": {
+        "ehs": 264.5,
+        "jth": 21.5,
+        "basis": "difficulty_implied"
+      },
+      "end": {
+        "ehs": 1038.6,
+        "jth": 8.9,
+        "basis": "difficulty_implied"
+      },
+      "relative_price": 149900,
+      "actual_price": 46300,
+      "divergence_pct": -69.1,
+      "tolerance": 50,
+      "status": "illustrative",
+      "source": "https://bitcoinversus.tech/2026/12/06/power-efficiency-theory-the-consequence-of-misinterpreting-bitcoin-part-iii/",
+      "note": "Carried-forward November 2022 baseline, not a newly computed rolling 48-month window."
+    },
+    {
+      "date": "2026-12-22",
+      "physical_price": 16547.5,
+      "start": {
+        "ehs": 253.1167,
+        "jth": 21.5,
+        "basis": "difficulty_implied"
+      },
+      "end": {
+        "ehs": 964.05,
+        "jth": 8.9,
+        "basis": "difficulty_implied"
+      },
+      "relative_price": 152251,
+      "actual_price": 45378.2,
+      "divergence_pct": -70.2,
+      "tolerance": 5,
+      "status": "published",
+      "source": "https://bitcoinversus.tech/2026/12/22/r-pei-daily-update-december-22-2026/",
+      "note": "First R-PEI daily brief. Difficulty benchmark; superseded as the daily method on December 26. Start difficulty was rounded to 35.36 T."
+    }
+  ],
+  "difficulty": [
+    {
+      "difficulty_t": 35.364065900457,
+      "ehs": 253.145844,
+      "tolerance": 0.0001,
+      "epoch": "December 2022, block 768,096"
+    },
+    {
+      "difficulty_t": 134.676186573114,
+      "ehs": 964.049695,
+      "tolerance": 0.0001,
+      "epoch": "December 12, 2026, block 979,776"
+    },
+    {
+      "difficulty_t": 145.09,
+      "ehs": 1038.6,
+      "tolerance": 0.05,
+      "epoch": "early December 2026"
+    }
+  ],
+  "infrastructure_singularity": {
+    "sources": [
+      "https://bitcoinversus.tech/2026/12/22/power-efficiency-theory-the-infrastructure-singularity-part-ii/",
+      "https://bitcoinversus.tech/2026/12/25/power-efficiency-theory-the-infrastructure-singularity-part-iii/"
+    ],
+    "note": "Scenario arithmetic on the December 22 difficulty benchmark. Not forecasts.",
+    "index": 152251,
+    "actual": 45378.2,
+    "index_growth": 0.15,
+    "network_ehs": 964.05,
+    "network_growth": 0.15,
+    "paths": [
+      {
+        "year": 2033,
+        "decay": 0.03,
+        "price": 175294
+      },
+      {
+        "year": 2036,
+        "decay": 0.03,
+        "price": 297107
+      },
+      {
+        "year": 2039,
+        "decay": 0.03,
+        "price": 494209
+      },
+      {
+        "year": 2040,
+        "decay": 0.03,
+        "price": 583608
+      },
+      {
+        "year": 2033,
+        "decay": 0.05,
+        "price": 206465
+      },
+      {
+        "year": 2036,
+        "decay": 0.05,
+        "price": 357070
+      },
+      {
+        "year": 2039,
+        "decay": 0.05,
+        "price": 599212
+      },
+      {
+        "year": 2032,
+        "decay": 0,
+        "price": 104963
+      },
+      {
+        "year": 2036,
+        "decay": 0,
+        "price": 183580
+      },
+      {
+        "year": 2040,
+        "decay": 0,
+        "price": 321083
+      }
+    ],
+    "machines": [
+      {
+        "year": 2026,
+        "label": "S23 XP Hyd 0.6 PH/s at 8.9 J/TH",
+        "phs": 0.6,
+        "jth": 8.9,
+        "price": 45378.2,
+        "subsidy": 3.125,
+        "tariff": 0.07,
+        "margin": 3.74
+      },
+      {
+        "year": 2036,
+        "label": "10 PH/s at 1 J/TH, 3% decay",
+        "phs": 10,
+        "jth": 1,
+        "price": 297107,
+        "subsidy": 0.390625,
+        "tariff": 0.07,
+        "margin": 26.05
+      },
+      {
+        "year": 2036,
+        "label": "10 PH/s at 1 J/TH, constant gap",
+        "phs": 10,
+        "jth": 1,
+        "price": 183580,
+        "subsidy": 0.390625,
+        "tariff": 0.07,
+        "margin": 9.68
+      },
+      {
+        "year": 2036,
+        "label": "2 PH/s at 1.5 J/TH, 5% decay",
+        "phs": 2,
+        "jth": 1.5,
+        "price": 357070,
+        "subsidy": 0.390625,
+        "tariff": 0.07,
+        "margin": 5.26
+      },
+      {
+        "year": 2036,
+        "label": "2 PH/s at 5 J/TH, 5% decay",
+        "phs": 2,
+        "jth": 5,
+        "price": 357070,
+        "subsidy": 0.390625,
+        "tariff": 0.07,
+        "margin": -6.5
+      },
+      {
+        "year": 2036,
+        "label": "8 PH/s at 1 J/TH, 5% decay",
+        "phs": 8,
+        "jth": 1,
+        "price": 357070,
+        "subsidy": 0.390625,
+        "tariff": 0.07,
+        "margin": 27.76
+      }
+    ]
+  },
+  "projection_2027": {
+    "source": "https://bitcoinversus.tech/2026/12/27/bitcoin-price-projection-2027-power-efficiency-theory/",
+    "close": "2027-12-31",
+    "lower": 45000,
+    "target": 70000,
+    "upper": 95000,
+    "physical_price": 39507.37,
+    "physical_price_date": "2024-01-22",
+    "start": {
+      "ehs": 516,
+      "jth": 16,
+      "basis": "block_derived:7d"
+    },
+    "end": {
+      "ehs": 1050,
+      "jth": 7.65,
+      "basis": "block_derived:7d (assumed)"
+    },
+    "relative_price": 168142,
+    "target_divergence_pct": -58.4,
+    "note": "Target rests on a demand judgment (about 16.9% of the gap closing in one year), not on the equation alone.",
+    "margins": [
+      {
+        "price": 45000,
+        "jth": 15,
+        "margin": -2.31
+      },
+      {
+        "price": 70000,
+        "jth": 15,
+        "margin": 8.4
+      },
+      {
+        "price": 70000,
+        "jth": 8.9,
+        "margin": 17.18
+      },
+      {
+        "price": 70000,
+        "jth": 7.65,
+        "margin": 18.98
+      },
+      {
+        "price": 70000,
+        "jth": 20,
+        "margin": 1.2
+      },
+      {
+        "price": 95000,
+        "jth": 20,
+        "margin": 11.91
+      }
+    ]
+  }
+}
