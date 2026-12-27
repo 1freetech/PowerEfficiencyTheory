@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+power_efficiency_repository_audit.json
+power_efficiency_repository_audit_summary.txt

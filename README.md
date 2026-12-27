@@ -59,7 +59,7 @@ Using a different `basis` at each end raises an error.
 | [Chronology](docs/CHRONOLOGY.md) | How the equation changed, and an article index |
 | [Model assumptions](MODEL_ASSUMPTIONS.md) | Simulator rules and their limits |
 
-`pei_core.py` is the reference implementation, and `data/published_readings.json` holds the published inputs. `PowerVTheory21.0.py` is the current simulator; earlier versions are kept as history. Selected articles are archived in `research/` and `archives/`.
+`pei_core.py` is the reference implementation, and `data/published_readings.json` holds the published inputs. `PowerVTheory21.0.py` is the current simulator; earlier versions are kept as history, and `python audit_pei_repository.py` checks that their version labels agree. Selected articles are archived in `research/` and `archives/`.
 
 ## Model overview (original description)
 

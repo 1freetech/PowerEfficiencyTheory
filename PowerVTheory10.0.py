@@ -222,7 +222,7 @@ def run_headless_validation(iterations: int = 250) -> dict:
     monte_p90 = float(overlay["p90"][-1])
 
     result = {
-        "version": "8.0",
+        "version": "10.0",
         "inputs": asdict(inputs),
         "final_value": final_value,
         "growth_ratio": float(series["growth_ratio"]),

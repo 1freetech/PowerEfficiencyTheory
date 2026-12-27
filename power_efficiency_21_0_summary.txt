@@ -1,0 +1,7 @@
+Power Efficiency Theory 21.0 analytical summary
+Top lag-adjusted case: accelerated -> $4,428,386 | PEI 63.40x | Monte Carlo P50 $4,366,919 | network proxy P50 $58,827
+Lowest lag-adjusted case: conservative -> $599,667 | PEI 10.33x | Monte Carlo P50 $596,205 | network proxy P50 $19,173
+Scenario table:
+- accelerated: PEI=63.40x, lag=0.931, unlagged=$4,755,094, lag_adjusted=$4,428,386, MC P10/P50/P90=$3,604,528/$4,366,919/$5,366,212, network P50=$58,827, resilience_proxy=1.1290
+- base_case: PEI=24.17x, lag=0.873, unlagged=$1,812,528, lag_adjusted=$1,582,168, MC P10/P50/P90=$1,348,197/$1,578,706/$1,838,935, network P50=$33,417, resilience_proxy=1.0927
+- conservative: PEI=10.33x, lag=0.774, unlagged=$774,554, lag_adjusted=$599,667, MC P10/P50/P90=$527,661/$596,205/$672,674, network P50=$19,173, resilience_proxy=1.0622

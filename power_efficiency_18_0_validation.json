@@ -1,159 +1,209 @@
 {
   "version": "18.0",
-  "audit_scope": "additive PowerVTheory Python releases in repo root",
-  "summary": {
-    "python_files_checked": 16,
-    "code_version_matches": 3,
-    "code_version_mismatches": 13,
-    "validation_json_files_checked": 12,
-    "validation_json_matches": 3,
-    "validation_json_mismatches": 9
+  "model_role": "research_scenario_model_not_price_forecast",
+  "inputs": {
+    "start_value": 75000.0,
+    "power_growth": 0.15,
+    "efficiency_improvement": 0.07,
+    "lag_start": 0.5,
+    "lag_decay": 0.15,
+    "start_year": 2025,
+    "end_year": 2040,
+    "projection_start_year": 2027,
+    "contraction_interval": 7,
+    "contraction_severity": 0.0,
+    "contraction_decay": 0.15
   },
-  "rows": [
-    {
-      "file": "PowerVTheory3.0.py",
-      "expected_version": "3.0",
-      "embedded_version": null,
-      "matches": false,
-      "validation_json": null,
-      "validation_json_version": null,
-      "validation_json_matches": null
-    },
-    {
-      "file": "PowerVTheory4.0.py",
-      "expected_version": "4.0",
-      "embedded_version": null,
-      "matches": false,
-      "validation_json": null,
-      "validation_json_version": null,
-      "validation_json_matches": null
-    },
-    {
-      "file": "PowerVTheory5.0.py",
-      "expected_version": "5.0",
-      "embedded_version": null,
-      "matches": false,
-      "validation_json": null,
-      "validation_json_version": null,
-      "validation_json_matches": null
-    },
-    {
-      "file": "PowerVTheory6.0.py",
-      "expected_version": "6.0",
-      "embedded_version": null,
-      "matches": false,
-      "validation_json": null,
-      "validation_json_version": null,
-      "validation_json_matches": null
-    },
-    {
-      "file": "PowerVTheory7.0.py",
-      "expected_version": "7.0",
-      "embedded_version": null,
-      "matches": false,
-      "validation_json": "power_efficiency_7_0_validation.json",
-      "validation_json_version": null,
-      "validation_json_matches": false
-    },
-    {
-      "file": "PowerVTheory8.0.py",
-      "expected_version": "8.0",
-      "embedded_version": "8.0",
-      "matches": true,
-      "validation_json": "power_efficiency_8_0_validation.json",
-      "validation_json_version": "8.0",
-      "validation_json_matches": true
-    },
-    {
-      "file": "PowerVTheory9.0.py",
-      "expected_version": "9.0",
-      "embedded_version": "8.0",
-      "matches": false,
-      "validation_json": "power_efficiency_9_0_validation.json",
-      "validation_json_version": "8.0",
-      "validation_json_matches": false
-    },
-    {
-      "file": "PowerVTheory10.0.py",
-      "expected_version": "10.0",
-      "embedded_version": "8.0",
-      "matches": false,
-      "validation_json": "power_efficiency_10_0_validation.json",
-      "validation_json_version": "8.0",
-      "validation_json_matches": false
-    },
-    {
-      "file": "PowerVTheory11.0.py",
-      "expected_version": "11.0",
-      "embedded_version": "8.0",
-      "matches": false,
-      "validation_json": "power_efficiency_11_0_validation.json",
-      "validation_json_version": "8.0",
-      "validation_json_matches": false
-    },
-    {
-      "file": "PowerVTheory12.0.py",
-      "expected_version": "12.0",
-      "embedded_version": "8.0",
-      "matches": false,
-      "validation_json": "power_efficiency_12_0_validation.json",
-      "validation_json_version": "8.0",
-      "validation_json_matches": false
-    },
-    {
-      "file": "PowerVTheory13.0.py",
-      "expected_version": "13.0",
-      "embedded_version": "8.0",
-      "matches": false,
-      "validation_json": "power_efficiency_13_0_validation.json",
-      "validation_json_version": "8.0",
-      "validation_json_matches": false
-    },
-    {
-      "file": "PowerVTheory14.0.py",
-      "expected_version": "14.0",
-      "embedded_version": "8.0",
-      "matches": false,
-      "validation_json": "power_efficiency_14_0_validation.json",
-      "validation_json_version": "8.0",
-      "validation_json_matches": false
-    },
-    {
-      "file": "PowerVTheory15.0.py",
-      "expected_version": "15.0",
-      "embedded_version": "8.0",
-      "matches": false,
-      "validation_json": "power_efficiency_15_0_validation.json",
-      "validation_json_version": "8.0",
-      "validation_json_matches": false
-    },
-    {
-      "file": "PowerVTheory16.0.py",
-      "expected_version": "16.0",
-      "embedded_version": "8.0",
-      "matches": false,
-      "validation_json": "power_efficiency_16_0_validation.json",
-      "validation_json_version": "8.0",
-      "validation_json_matches": false
-    },
-    {
-      "file": "PowerVTheory17.0.py",
-      "expected_version": "17.0",
-      "embedded_version": "17.0",
-      "matches": true,
-      "validation_json": "power_efficiency_17_0_validation.json",
-      "validation_json_version": "17.0",
-      "validation_json_matches": true
-    },
-    {
-      "file": "PowerVTheory18.0.py",
-      "expected_version": "18.0",
-      "embedded_version": "18.0",
-      "matches": true,
-      "validation_json": "power_efficiency_18_0_validation.json",
-      "validation_json_version": "18.0",
-      "validation_json_matches": true
-    }
-  ],
-  "summary_text": "Power Efficiency Theory 18.0 version consistency audit\nChecked 16 versioned Python files and 12 validation JSON artifacts.\nCode version matches: 3 | mismatches: 13\nValidation JSON matches: 3 | mismatches: 9\nMismatch details:\n- PowerVTheory3.0.py: expected=3.0, embedded=None, validation=None, validation_version=None\n- PowerVTheory4.0.py: expected=4.0, embedded=None, validation=None, validation_version=None\n- PowerVTheory5.0.py: expected=5.0, embedded=None, validation=None, validation_version=None\n- PowerVTheory6.0.py: expected=6.0, embedded=None, validation=None, validation_version=None\n- PowerVTheory7.0.py: expected=7.0, embedded=None, validation=power_efficiency_7_0_validation.json, validation_version=None\n- PowerVTheory9.0.py: expected=9.0, embedded=8.0, validation=power_efficiency_9_0_validation.json, validation_version=8.0\n- PowerVTheory10.0.py: expected=10.0, embedded=8.0, validation=power_efficiency_10_0_validation.json, validation_version=8.0\n- PowerVTheory11.0.py: expected=11.0, embedded=8.0, validation=power_efficiency_11_0_validation.json, validation_version=8.0\n- PowerVTheory12.0.py: expected=12.0, embedded=8.0, validation=power_efficiency_12_0_validation.json, validation_version=8.0\n- PowerVTheory13.0.py: expected=13.0, embedded=8.0, validation=power_efficiency_13_0_validation.json, validation_version=8.0\n- PowerVTheory14.0.py: expected=14.0, embedded=8.0, validation=power_efficiency_14_0_validation.json, validation_version=8.0\n- PowerVTheory15.0.py: expected=15.0, embedded=8.0, validation=power_efficiency_15_0_validation.json, validation_version=8.0\n- PowerVTheory16.0.py: expected=16.0, embedded=8.0, validation=power_efficiency_16_0_validation.json, validation_version=8.0"
+  "deterministic": {
+    "growth_ratio": 1.2365591397849462,
+    "final_pei_multiplier": 24.167035330948984,
+    "final_lag_factor": 0.9395472532171268,
+    "unlagged_final_value": 1812527.6498211739,
+    "lag_adjusted_final_value": 1702955.3747695782
+  },
+  "monte_carlo": {
+    "iterations": 1000,
+    "method": "pathwise_compounded_parameter_uncertainty",
+    "p10_final": 1452405.183219193,
+    "p50_final": 1698801.4676808799,
+    "p90_final": 1973172.8211257872
+  },
+  "scenario_matrix": {
+    "scenarios": [
+      {
+        "name": "base_case",
+        "inputs": {
+          "start_value": 75000.0,
+          "power_growth": 0.15,
+          "efficiency_improvement": 0.07,
+          "lag_start": 0.5,
+          "lag_decay": 0.15,
+          "start_year": 2025,
+          "end_year": 2040,
+          "projection_start_year": 2027,
+          "contraction_interval": 7,
+          "contraction_severity": 0.0,
+          "contraction_decay": 0.15
+        },
+        "growth_ratio": 1.2365591397849462,
+        "final_pei_multiplier": 24.167035330948984,
+        "final_lag_factor": 0.9395472532171268,
+        "final_value": 1702955.3747695782,
+        "unlagged_final_value": 1812527.6498211739,
+        "p10_final": 1452405.183219193,
+        "p50_final": 1698801.4676808799,
+        "p90_final": 1973172.8211257872,
+        "network_regime": {
+          "inputs": {
+            "start_value": 75000.0,
+            "power_growth_mean": 0.15,
+            "power_growth_std": 0.0375,
+            "efficiency_improvement_mean": 0.07,
+            "efficiency_improvement_std": 0.0175,
+            "difficulty_growth_mean": 0.1095,
+            "difficulty_growth_std": 0.03,
+            "fee_pressure_mean": 0.03,
+            "fee_pressure_std": 0.02,
+            "energy_price_mean": 0.05,
+            "energy_price_std": 0.015,
+            "lag_start": 0.5,
+            "lag_decay": 0.15,
+            "years": 15,
+            "iterations": 2000,
+            "random_seed": 84,
+            "start_year": 2025,
+            "projection_start_year": 2027,
+            "contraction_interval": 7,
+            "contraction_severity": 0.0,
+            "contraction_decay": 0.15
+          },
+          "method": "directional_network_regime_proxy",
+          "summary": {
+            "p10_final_value": 24800.09837928133,
+            "p50_final_value": 35967.733694835275,
+            "p90_final_value": 51329.18560100896,
+            "mean_final_value": 37283.721659298295,
+            "mean_resilience_score": 1.0926718361891636
+          }
+        }
+      },
+      {
+        "name": "conservative",
+        "inputs": {
+          "start_value": 75000.0,
+          "power_growth": 0.10999999999999999,
+          "efficiency_improvement": 0.05,
+          "lag_start": 0.58,
+          "lag_decay": 0.12,
+          "start_year": 2025,
+          "end_year": 2040,
+          "projection_start_year": 2027,
+          "contraction_interval": 7,
+          "contraction_severity": 0.0,
+          "contraction_decay": 0.15
+        },
+        "growth_ratio": 1.1684210526315788,
+        "final_pei_multiplier": 10.327390584725359,
+        "final_lag_factor": 0.889921442068614,
+        "final_value": 689292.4741473463,
+        "unlagged_final_value": 774554.2938544019,
+        "p10_final": 608324.3812404783,
+        "p50_final": 685201.3210931651,
+        "p90_final": 766596.9610508516,
+        "network_regime": {
+          "inputs": {
+            "start_value": 75000.0,
+            "power_growth_mean": 0.10999999999999999,
+            "power_growth_std": 0.027499999999999997,
+            "efficiency_improvement_mean": 0.05,
+            "efficiency_improvement_std": 0.0125,
+            "difficulty_growth_mean": 0.08029999999999998,
+            "difficulty_growth_std": 0.03,
+            "fee_pressure_mean": 0.03,
+            "fee_pressure_std": 0.02,
+            "energy_price_mean": 0.05,
+            "energy_price_std": 0.015,
+            "lag_start": 0.58,
+            "lag_decay": 0.12,
+            "years": 15,
+            "iterations": 2000,
+            "random_seed": 85,
+            "start_year": 2025,
+            "projection_start_year": 2027,
+            "contraction_interval": 7,
+            "contraction_severity": 0.0,
+            "contraction_decay": 0.15
+          },
+          "method": "directional_network_regime_proxy",
+          "summary": {
+            "p10_final_value": 15724.321445860262,
+            "p50_final_value": 22038.041667096673,
+            "p90_final_value": 30817.64464395114,
+            "mean_final_value": 22850.464884658373,
+            "mean_resilience_score": 1.062178230500439
+          }
+        }
+      },
+      {
+        "name": "accelerated",
+        "inputs": {
+          "start_value": 75000.0,
+          "power_growth": 0.2,
+          "efficiency_improvement": 0.09000000000000001,
+          "lag_start": 0.42,
+          "lag_decay": 0.18,
+          "start_year": 2025,
+          "end_year": 2040,
+          "projection_start_year": 2027,
+          "contraction_interval": 7,
+          "contraction_severity": 0.0,
+          "contraction_decay": 0.15
+        },
+        "growth_ratio": 1.3186813186813187,
+        "final_pei_multiplier": 63.401247884984315,
+        "final_lag_factor": 0.9681705326205087,
+        "final_value": 4603741.495020762,
+        "unlagged_final_value": 4755093.591373824,
+        "p10_final": 3757593.4421975496,
+        "p50_final": 4548692.825935439,
+        "p90_final": 5577589.668604252,
+        "network_regime": {
+          "inputs": {
+            "start_value": 75000.0,
+            "power_growth_mean": 0.2,
+            "power_growth_std": 0.05,
+            "efficiency_improvement_mean": 0.09000000000000001,
+            "efficiency_improvement_std": 0.022500000000000003,
+            "difficulty_growth_mean": 0.146,
+            "difficulty_growth_std": 0.03,
+            "fee_pressure_mean": 0.03,
+            "fee_pressure_std": 0.02,
+            "energy_price_mean": 0.05,
+            "energy_price_std": 0.015,
+            "lag_start": 0.42,
+            "lag_decay": 0.18,
+            "years": 15,
+            "iterations": 2000,
+            "random_seed": 86,
+            "start_year": 2025,
+            "projection_start_year": 2027,
+            "contraction_interval": 7,
+            "contraction_severity": 0.0,
+            "contraction_decay": 0.15
+          },
+          "method": "directional_network_regime_proxy",
+          "summary": {
+            "p10_final_value": 41785.91738405002,
+            "p50_final_value": 61156.75301178059,
+            "p90_final_value": 89476.16902738687,
+            "mean_final_value": 63838.34912719714,
+            "mean_resilience_score": 1.1289557657008709
+          }
+        }
+      }
+    ]
+  },
+  "summary_text": "Power Efficiency Theory 18.0 analytical summary\nTop lag-adjusted case: accelerated -> $4,603,741 | PEI 63.40x | Monte Carlo P50 $4,548,693 | network proxy P50 $61,157\nLowest lag-adjusted case: conservative -> $689,292 | PEI 10.33x | Monte Carlo P50 $685,201 | network proxy P50 $22,038\nScenario table:\n- accelerated: PEI=63.40x, lag=0.968, unlagged=$4,755,094, lag_adjusted=$4,603,741, MC P10/P50/P90=$3,757,593/$4,548,693/$5,577,590, network P50=$61,157, resilience_proxy=1.1290\n- base_case: PEI=24.17x, lag=0.940, unlagged=$1,812,528, lag_adjusted=$1,702,955, MC P10/P50/P90=$1,452,405/$1,698,801/$1,973,173, network P50=$35,968, resilience_proxy=1.0927\n- conservative: PEI=10.33x, lag=0.890, unlagged=$774,554, lag_adjusted=$689,292, MC P10/P50/P90=$608,324/$685,201/$766,597, network P50=$22,038, resilience_proxy=1.0622",
+  "gui_available": false,
+  "gui_import_error": "ModuleNotFoundError: No module named 'tkinter'"
 }

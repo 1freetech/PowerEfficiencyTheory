@@ -5,6 +5,8 @@ on:
     paths:
       - "PowerVTheory*.py"
       - "pei_core.py"
+      - "audit_pei_repository.py"
+      - "power_efficiency_*_validation.json"
       - "data/**"
       - "tests/**"
       - "PowerETheory2.0"
@@ -14,6 +16,8 @@ on:
     paths:
       - "PowerVTheory*.py"
       - "pei_core.py"
+      - "audit_pei_repository.py"
+      - "power_efficiency_*_validation.json"
       - "data/**"
       - "tests/**"
       - "PowerETheory2.0"
@@ -40,6 +44,8 @@ jobs:
         run: python PowerVTheory18.0.py --validate --iterations 250
       - name: Run V21 headless validation
         run: python PowerVTheory21.0.py --validate --iterations 250
+      - name: Check version consistency
+        run: python audit_pei_repository.py
       - name: Verify generated JSON parses
         run: |
           python - <<'PY'
